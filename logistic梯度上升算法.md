@@ -18,6 +18,7 @@ def loadDataSet():
 def sigmoid(inx):
     return 1.0/(1+np.exp(-inx))
 
+# 梯度上升算法
 def gradAscent(dataMatIn,labelMatIn):
     dataMatrix=np.mat(dataMatIn)
     labelMatrix=np.mat(labelMatIn).transpose()
@@ -35,17 +36,44 @@ def gradAscent(dataMatIn,labelMatIn):
         weights=weights+alpha*dataMatrix.transpose()*error
     return weights
 
+# 随机梯度上升算法
+def stocGradAscent(dataMatIn,labelMatIn):
+    m,n=shape(dataMatIn)
+    alpha=0.01
+    weights=ones(n)
+    print weights
+    for i in range(m):
+        # print dataMatIn[i]
+        h=sigmoid(sum(dataMatIn[i]*weights))
+        error=labelMatIn[i]-h
+        weights=weights+alpha*error*dataMatIn[i]
+    return weights
+        
+# 改进的梯度上升算法
+def stocGradAscent1(dataMatIn,labelMatIn):
+    m,n=shape(dataMatIn)
+    weights=ones(n)
+    numIter=150
+    for j in range(numIter):
+        dataIndex=range(m)
+        for i in range(m):
+            alpha=4.0/(1.0+i+j)+0.01
+            randIndex=int(np.random.uniform(0,len(dataIndex)))
+            h=sigmoid(sum(dataMatIn[randIndex]*weights))
+            error=labelMatIn[randIndex]-h
+            weights=weights+alpha*error*dataMatIn[randIndex]
+            del(dataIndex[randIndex])
+    return weights
+            
+
 def plotBestFit(weights):
     import matplotlib.pyplot as plt
     dataMat,labelMat=loadDataSet()
-    print dataMat
     dataArray=np.array(dataMat)
     # print dataArray
     n=shape(dataArray)[0]
-    print n
     xcord1=[];ycord1=[]
     xcord2=[];ycord2=[]
-    print labelMat
     for i in range(n):
         if int(labelMat[i])==1:
             xcord1.append(dataArray[i,1])
@@ -65,9 +93,13 @@ def plotBestFit(weights):
     plt.show()
 
 in1,in2=loadDataSet()
-ws=gradAscent(in1,in2)
+#ws=gradAscent(in1,in2)
+print in1
+print np.array(in1)
+ws=stocGradAscent1(np.array(in1), in2)
 print ws
-print ws.getA()
-plotBestFit(ws.getA())
+plotBestFit(ws)
+    
+        
 ````  
         
