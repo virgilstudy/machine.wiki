@@ -1,3 +1,4 @@
+````
 #!/usr/bin/python
 #coding=utf-8
 import math
@@ -68,5 +69,5 @@ ws=gradAscent(in1,in2)
 print ws
 print ws.getA()
 plotBestFit(ws.getA())
-    
+````  
         
